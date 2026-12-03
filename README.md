@@ -4,8 +4,6 @@
 
 **The standard for building software with AI agents.**
 
-[![checks](https://github.com/ssheleg/pod-manifesto/actions/workflows/checks.yml/badge.svg)](https://github.com/ssheleg/pod-manifesto/actions/workflows/checks.yml)
-[![live](https://github.com/ssheleg/pod-manifesto/actions/workflows/live.yml/badge.svg)](https://github.com/ssheleg/pod-manifesto/actions/workflows/live.yml)
 [![release](https://img.shields.io/github/v/release/ssheleg/pod-manifesto?label=release)](https://github.com/ssheleg/pod-manifesto/releases/latest)
 [![licence](https://img.shields.io/badge/text-CC%20BY%204.0%20%C2%B7%20code-MIT-9a3f28)](LICENSE)
 
