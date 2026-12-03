@@ -41,6 +41,35 @@ UA = {"User-Agent": "pod-manifesto-link-check/2.0 (+https://podmanifesto.org)"}
 API = "https://api.github.com"
 TIMEOUT = 25
 
+
+_TOKEN = []
+
+
+def github_token():
+    """The runner's token, only when api.github.com accepts it; otherwise none.
+
+    The checks run on our Forgejo now, whose runner hands every job a token for
+    that forge in GITHUB_TOKEN. Sent to api.github.com it answers 401 for every
+    reference, and a gate that reports the credential as the defect measures the
+    wrong subject. A token GitHub refuses is dropped once, said so, and the
+    check asks anonymously.
+    """
+    if not _TOKEN:
+        token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or None
+        if token:
+            req = urllib.request.Request("https://api.github.com/rate_limit", headers={
+                "User-Agent": "podmanifesto-token-probe", "Authorization": "Bearer " + token})
+            try:
+                urllib.request.urlopen(req, timeout=20).close()
+            except urllib.error.HTTPError as e:
+                if e.code == 401:
+                    print("note: GitHub refuses the runner's token (401); asking anonymously")
+                    token = None
+            except Exception:                              # noqa: BLE001
+                pass
+        _TOKEN.append(token)
+    return _TOKEN[0]
+
 BLOB = re.compile(r"^https://github\.com/([^/]+)/([^/]+)/blob/([^/]+)/(.+?)(?:#L(\d+)(?:-L(\d+))?)?$")
 COMMIT = re.compile(r"^https://github\.com/([^/]+)/([^/]+)/commit/([0-9a-f]{7,40})$")
 REPO = re.compile(r"^https://github\.com/([^/]+)/([^/]+?)/?$")
@@ -50,7 +79,7 @@ USER = re.compile(r"^https://github\.com/([^/]+)/?$")
 def gh(path):
     """One API call, with the runner's token when there is one, and a retry."""
     req = urllib.request.Request(API + path, headers=dict(UA, Accept="application/vnd.github+json"))
-    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    token = github_token()
     if token:
         req.add_header("Authorization", "Bearer " + token)
     for attempt in range(3):
@@ -191,6 +220,9 @@ def collect():
         text = (ROOT / name).read_text(encoding="utf-8")
         if name.endswith((".html", ".xml")):
             text = html.unescape(text)
+        # An XML namespace name identifies a vocabulary; nothing is published at it for
+        # a reader to follow, and sitemaps.org answers a scripted GET with 403.
+        text = re.sub(r'xmlns(?::\w+)?="[^"]*"', "", text)
         for url in re.findall(r'https?://[^\s"\'<>)\]]+', text):
             found.setdefault(url.rstrip(".,;"), set()).add(name)
     return found

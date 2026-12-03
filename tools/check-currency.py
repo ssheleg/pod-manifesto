@@ -55,6 +55,35 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://api.github.com"
+
+
+_TOKEN = []
+
+
+def github_token():
+    """The runner's token, only when api.github.com accepts it; otherwise none.
+
+    The checks run on our Forgejo now, whose runner hands every job a token for
+    that forge in GITHUB_TOKEN. Sent to api.github.com it answers 401 for every
+    reference, and a gate that reports the credential as the defect measures the
+    wrong subject. A token GitHub refuses is dropped once, said so, and the
+    check asks anonymously.
+    """
+    if not _TOKEN:
+        token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or None
+        if token:
+            req = urllib.request.Request("https://api.github.com/rate_limit", headers={
+                "User-Agent": "podmanifesto-token-probe", "Authorization": "Bearer " + token})
+            try:
+                urllib.request.urlopen(req, timeout=20).close()
+            except urllib.error.HTTPError as e:
+                if e.code == 401:
+                    print("note: GitHub refuses the runner's token (401); asking anonymously")
+                    token = None
+            except Exception:                              # noqa: BLE001
+                pass
+        _TOKEN.append(token)
+    return _TOKEN[0]
 # This repository, for the interval endpoints. Read from the local git when there
 # is one and from the API when there is not — `tools/negatives.py` runs the gates
 # against a copy of the tree with no `.git`, and a check that cannot look there
@@ -353,7 +382,7 @@ def check_figures(token, verbose=False):
                       f"{fig['supports']!r} at {fig['pinned'][1][:7]} — as printed")
     return problems, unlooked
 def check(verbose=False):
-    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    token = github_token()
     problems, unlooked = [], []
 
     for claim in CLAIMS:
