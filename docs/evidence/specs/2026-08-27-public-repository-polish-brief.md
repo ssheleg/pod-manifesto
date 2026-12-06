@@ -23,7 +23,7 @@
 | `https://podmanifesto.org/` | HTTP redirects to HTTPS; HTTPS serves HSTS; live bytes match the checkout | measured 2026-08-27 | production surface | yes |
 | wiki: `projects/sshlg-home/concepts/crediting-prior-art.md` | the manifesto credits borrowed methods and measures the comparison | updated 2026-08-06 | context | no |
 | wiki: `projects/sshlg-home/concepts/evidence-ledger-per-post.md` | public claims should ship with reachable evidence | updated 2026-08-05 | context | no |
-| `/Users/sshlg/DATA/agent-stack/README.md` and `/Users/sshlg/DATA/sshlg-skills/README.md` | DeepSeek Harness support is documented; `dsh` reads Agent Skills directly | current | owner repositories | no |
+| `ssheleg/agent-stack/README.md` and `ssheleg/sshlg-skills/README.md` | DeepSeek Harness support is documented; `dsh` reads Agent Skills directly | current | owner repositories | no |
 
 **Contradictions:** GitHub Pages reports `https_enforced: false`, while the live
 Cloudflare edge redirects HTTP to HTTPS and serves HSTS. This is not a live
