@@ -50,7 +50,6 @@ An agent should not return `done` without these four fields:
 
 The process runs in the author's own tooling, which is not public. The records named below are in that tooling.
 
-- [sshlg-skills on npm](https://www.npmjs.com/package/sshlg-skills): The published launcher — the package `npx` resolves against.
 - Backlog rows B-076 and B-077 and B-080 and B-081: Four requirements the manifesto names that the implementation had not built at commit 0fb706c — judgment gates, resolvable requirement-to-execution edges, per-node completion checks, and proof invalidation — filed rather than described as shipped. Both ranges are pinned to `404fd09` and therefore still read `open`. All four have since been built, between 2026-08-17 and 2026-08-19: 9d8695d the judgment gate, fbd8a67 the resolvable `serves` edge, 0bc5eb6 expiring verification, 8b7de18 the per-node completion check. A citation that resolves is not the same as a citation that is current.
 
 ## Evidence cited in the document
