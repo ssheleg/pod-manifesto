@@ -10,7 +10,7 @@ must move with it. A link may repeat; a fact may not.
 | Canonical-text change history | `CHANGELOG.md` | GitHub Release notes link back; do not restate elsewhere | release API + `tools/check-version.py` |
 | Published dates | git history of the files described | HTML/JSON-LD, sitemap, `llms.txt` | `tools/stamp-dates.py --check` |
 | Citation claims | cited source at its pinned address | notes and machine-readable routes | `tools/check-links.py`, `tools/check-currency.py` |
-| Reference implementation behavior | owning `sshlg-skills` / member repositories | this repo links to the owner only | owner repository checks |
+| Reference implementation behavior | owning `sshlg-skills` / member repositories | this repo names the owner only; the owner is not public | owner repository checks |
 | Contribution policy | `CONTRIBUTING.md` | issue forms and README link here | `scripts/check-docs.sh` |
 | Canonical-change authority | `GOVERNANCE.md` | README links here | `scripts/check-docs.sh` |
 | Security reporting | `SECURITY.md` | issue chooser and README link here | `scripts/check-docs.sh` |

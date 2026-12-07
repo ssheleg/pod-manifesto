@@ -21,5 +21,5 @@
 ## D-004 — Integrations are documented by their owner
 
 - **Status:** accepted
-- **Decision:** DeepSeek Harness and other agent-runtime support belongs in `agent-stack`, `sshlg-skills`, and their generated site. This repository links to the reference implementation but does not duplicate its compatibility matrix.
+- **Decision:** DeepSeek Harness and other agent-runtime support belongs in `agent-stack`, `sshlg-skills`, and their generated site. This repository names the reference implementation, which is the author's own tooling and not public, and does not duplicate its compatibility matrix.
 - **Proof:** recorded under REQ-009 in `docs/evidence/verification.md`.

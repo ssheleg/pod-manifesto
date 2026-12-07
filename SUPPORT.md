@@ -8,8 +8,8 @@ Choose the repository that owns the question:
   [translation request](https://github.com/ssheleg/pod-manifesto/issues/new?template=translation.yml).
 - The site, a link, or a repository check is broken: open a
   [repository issue](https://github.com/ssheleg/pod-manifesto/issues/new/choose).
-- Installation or behavior of the reference implementation: use
-  [`sshlg-skills`](https://github.com/ssheleg/sshlg-skills/issues).
+- Installation or behavior of the reference implementation: out of scope here. It runs
+  in the author's own tooling, which is not public.
 - A security vulnerability: follow [`SECURITY.md`](SECURITY.md) and report it privately.
 
 This is a public manifesto repository, not a commercial support channel. There is no

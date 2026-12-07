@@ -70,10 +70,10 @@ Personas P-01 through P-03 are defined in [`foundation.md`](foundation.md).
   2. Challenger selects Objection or correction -> system asks for version, claim, objection kind, evidence, and expected resolution
   3. Translator selects Translation -> system asks for language, source version, state, address, attribution, and licence confirmation
 - **Expected result:** the contribution reaches the repository that owns it with enough structure to evaluate it
-- **Alt paths:** report concerns security -> system routes to a private vulnerability report; implementation support -> system routes to `sshlg-skills`
+- **Alt paths:** report concerns security -> system routes to a private vulnerability report; implementation support -> system states that the reference implementation is the author's own tooling, not public, and out of scope here
 - **UI elements:** README contribution links, contribution guide, issue chooser, objection form, translation form, security and support links
 - **States covered:** success, error
-- **Errors & recovery:** contributor starts in the wrong repository -> support and issue chooser link to the owning repository without discarding the report context
+- **Errors & recovery:** contributor starts in the wrong repository -> support and issue chooser name the owning route without discarding the report context
 - **Status:** implemented
 - **Coverage:** `docs/../.github/ISSUE_TEMPLATE/objection.yml:1-55`, `docs/../.github/ISSUE_TEMPLATE/translation.yml:1-51`
 - **Product:** unobserved
