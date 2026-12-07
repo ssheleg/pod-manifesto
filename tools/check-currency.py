@@ -102,20 +102,14 @@ SELF_REPO = "ssheleg/pod-manifesto"
 # Adding a claim here is the cost of citing a mutable record. That cost is the point:
 # a citation nobody registered is a citation nobody re-reads.
 # ---------------------------------------------------------------------------
-CLAIMS = [
-    {
-        "id": "four-named-requirements",
-        "rows": ["B-076", "B-077", "B-080", "B-081"],
-        "pinned": (
-            "ssheleg/task-pipeline",
-            "404fd09afd919d57834a095d05ddaa4f0d693d9c",
-            "docs/evidence/backlog.md",
-        ),
-        "says": "open",
-        "now": "closed",
-        "where": ["manifesto.md", "index.html", "llms.txt"],
-    },
-]
+# Retired 2026-12-07: every entry in CLAIMS, INTERVALS and FIGURES cited
+# `ssheleg/task-pipeline` or `ssheleg/sshlg-skills`, and both repositories stopped being
+# public that day (the author's decision). This check reads only what a reader can
+# read, so it cannot look at them any more, and a check that cannot look must not be
+# kept as one that looked. The entries are in this file at `eb2cfcd`; the receipts are
+# in the author's own tooling. The rules below stay, and `--self-test` still feeds each
+# of them a planted case.
+CLAIMS = []   # retired 2026-12-07, see the note above CLAIMS
 
 STATE_WORDS = ("open", "closed", "parked", "dropped")
 
@@ -130,17 +124,7 @@ STATE_WORDS = ("open", "closed", "parked", "dropped")
 # `start` and `end` are (repo, sha); the repo "self" means this repository, read
 # from the local git rather than the API.
 # ---------------------------------------------------------------------------
-INTERVALS = [
-    {
-        "id": "stale-receipt-window",
-        "what": "how long the receipt confirmed a belief that had stopped being true",
-        # the first of the four rows closing is when the claim went false
-        "start": ("ssheleg/task-pipeline", "fbd8a67e6988a0893f273eb37bd9a075a036c223"),
-        # the commit that corrected the paragraph is when it stopped being false
-        "end": ("self", "4b3694d"),
-        "where": ["manifesto.md", "index.html"],
-    },
-]
+INTERVALS = []   # retired 2026-12-07, see the note above CLAIMS
 
 WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight",
          "nine", "ten", "eleven", "twelve")
@@ -283,50 +267,7 @@ def row_state(text, row_id):
 # 2026-08-20 and were correct, which is exactly the shape the tool was built for -- a
 # resolving citation nobody re-reads. Each row below names the string in the pinned
 # range that carries the figure, so the check is a comparison rather than a reading.
-FIGURES = [
-    {"id": "e1-monitor-elapsed",
-     "figure": "more than 3 minutes",
-     "pinned": ("ssheleg/task-pipeline",
-                "f0402c22b147d6d143c55833ef906fb817972ab9",
-                "plugins/task-pipeline/skills/task-pipeline/references/residue.md"),
-     "supports": "03:12",
-     "where": ["manifesto.md"]},
-    {"id": "e2-pass6-selfinflicted",
-     "figure": "10 of 13",
-     "pinned": ("ssheleg/task-pipeline",
-                "17ef1a6346384094455ae3fa0ffadf790b586d83",
-                "plugins/task-pipeline/skills/task-pipeline/references/audit.md"),
-     "supports": "| 6 | 13 | 10 |",
-     "where": ["manifesto.md"]},
-    {"id": "e2-pass7-selfinflicted",
-     "figure": "4 of 19",
-     "pinned": ("ssheleg/task-pipeline",
-                "17ef1a6346384094455ae3fa0ffadf790b586d83",
-                "plugins/task-pipeline/skills/task-pipeline/references/audit.md"),
-     "supports": "| 7 | 19 | 4 |",
-     "where": ["manifesto.md"]},
-    {"id": "e4-foreign-containers",
-     "figure": "18 containers",
-     "pinned": ("ssheleg/task-pipeline",
-                "f0402c22b147d6d143c55833ef906fb817972ab9",
-                "plugins/task-pipeline/skills/task-pipeline/references/residue.md"),
-     "supports": "18 running",
-     "where": ["manifesto.md"]},
-    {"id": "e4-oldest-container",
-     "figure": "3 days",
-     "pinned": ("ssheleg/task-pipeline",
-                "f0402c22b147d6d143c55833ef906fb817972ab9",
-                "plugins/task-pipeline/skills/task-pipeline/references/residue.md"),
-     "supports": "oldest 3 days",
-     "where": ["manifesto.md"]},
-    {"id": "e3-one-command",
-     "figure": "one command",
-     "pinned": ("ssheleg/sshlg-skills",
-                "b01050170cf8c2a7ee56f645e2d01e87cf3b0d17",
-                "README.md"),
-     "supports": "one command",
-     "where": ["manifesto.md"]},
-]
+FIGURES = []   # retired 2026-12-07, see the note above CLAIMS
 
 
 def figure_verdict(page_text, pinned_body, figure, supports):
@@ -454,6 +395,8 @@ def check(verbose=False):
         print(f"\n{len(iv_unlooked)} interval(s) could not be recomputed — exit 2, not 0.")
         return 2
 
+    if not (CLAIMS or INTERVALS or FIGURES):
+        print("no citation registered: the sources once registered here are not public (retired 2026-12-07).")
     n = sum(len(c["rows"]) for c in CLAIMS)
     print(f"{n} cited row(s) across {len(CLAIMS)} claim(s): correctly transcribed and current.")
     print(f"{len(INTERVALS)} interval(s): recomputed from their endpoint commits and printed as computed.")

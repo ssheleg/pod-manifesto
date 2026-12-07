@@ -19,7 +19,7 @@ Canonical manifesto text: excluded from change; included in regression checks.
 ## DeepSeek Harness evidence — REQ-009
 
 - Member: [`agent-stack@5e4eb01:README.md:20-22`](https://github.com/ssheleg/agent-stack/blob/5e4eb01ba2e82f7493d8964b14281f586753bfb4/README.md#L20-L22) states that `dsh` loads the Agent Skills pack directly from `~/.agents/skills`, with no plugin to write.
-- Family: [`sshlg-skills@e94e827:README.md:139-180`](https://github.com/ssheleg/sshlg-skills/blob/e94e827c28cd35d31f1032ac6caba5fa1594796b/README.md#L139-L180) explains the default subsystem, scan ranks, diagnostic command, disable keys, and skill/plugin distinction; [`skills.json:211-215`](https://github.com/ssheleg/sshlg-skills/blob/e94e827c28cd35d31f1032ac6caba5fa1594796b/skills.json#L211-L215) carries the generated agent record.
+- Family: `sshlg-skills@e94e827:README.md:139-180` explains the default subsystem, scan ranks, diagnostic command, disable keys, and skill/plugin distinction; `skills.json:211-215` carries the generated agent record. Both records are in the author's own tooling, which is not public.
 - Public site: [`skills.sshlg.me/agents/#dsh`](https://skills.sshlg.me/agents/#dsh) serves the dedicated DeepSeek Harness section, scan ranks, and no-plugin explanation; fetched successfully on 2026-08-27.
 - Boundary: no DeepSeek compatibility copy was added to this manifesto, because `docs/DECISIONS.md` assigns runtime integrations to their owning repositories.
 

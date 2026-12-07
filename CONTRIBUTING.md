@@ -16,7 +16,7 @@ specific sentence and say what would have to be observed for it to be wrong:
 - **"This costs more than it says."** The document claims proof should be produced as a
   side effect of the work. Where it isn't — where following this adds real overhead the
   text does not acknowledge — that is a defect in the document, not in your team.
-- **"The receipt no longer says this."** Every case here resolves to a public commit. If
+- **"The receipt no longer says this."** Every case here names a commit as its receipt. If
   one has gone stale, that is the failure the document is about, happening to it. Say so.
 
 Less useful, and stated plainly so nobody spends an evening on it: that the document is
@@ -53,10 +53,8 @@ with no negative control will be asked for one.
 
 ## What is out of scope
 
-The reference implementation lives in
-[`sshlg-skills`](https://github.com/ssheleg/sshlg-skills) and
-[`task-pipeline`](https://github.com/ssheleg/task-pipeline). Bugs in the tooling belong
-there. The manifesto is not the authority for those repositories and they are not the
+The reference implementation lives in `sshlg-skills` and `task-pipeline`, the author's
+own tooling, which is not public. Bugs in that tooling are out of scope here. The manifesto is not the authority for those repositories and they are not the
 authority for it.
 
 ## Merging while hosted CI is unavailable

@@ -189,8 +189,8 @@ CASES = [
         expect=r"error",
         plant=lambda t: replace_once(
             t, "index.html",
-            "<p>Every case in this document resolves to a receipt",
-            "<p><span>Every case in this document resolves to a receipt"),
+            "<p>Every case in this document names its receipt",
+            "<p><span>Every case in this document names its receipt"),
     ),
     # ---- stamp-assets ----------------------------------------------------
     dict(
@@ -352,7 +352,7 @@ CASES = [
         gate=["tools/check-links.py"],
         expect=r"unresolved|beyond|not within|1 unresolved",
         network=True,
-        plant=lambda t: sub_once(t, "manifesto.md", r"backlog\.md#L21-L22", "backlog.md#L9021-L9022"),
+        plant=lambda t: sub_once(t, "index.html", r"blob/v1\.1/manifesto\.md\"", "blob/v1.1/manifesto.md#L9021-L9022\""),
     ),
     dict(
         name="links: an npm package that was never published",
@@ -363,21 +363,25 @@ CASES = [
                                      "https://www.npmjs.com/package/sshlg-skills",
                                      "https://www.npmjs.com/package/sshlg-skills-not-a-real-pkg-9x7"),
     ),
+    # ---- currency, offline -------------------------------------------------
+    # The two network cases here planted into registry entries that cited repositories
+    # which stopped being public on 2026-12-07, so the registry is empty and those plants
+    # would land on nothing. The rules themselves stay; these plants break a rule and
+    # require the offline self-test to catch it.
     dict(
-        name="currency: the document claims a state the row no longer has",
-        gate=["tools/check-currency.py", "--verbose"],
-        expect=r"STALE|stale",
-        network=True,
+        name="currency: a closed row read from the wrong end of its own story",
+        gate=["tools/check-currency.py", "--self-test"],
+        expect=r"MISSED|SELF-TEST FAIL",
         plant=lambda t: replace_once(t, "tools/check-currency.py",
-                                     '"now": "closed",', '"now": "open",'),
+                                     "return found[0].lower() if found else None",
+                                     "return found[-1].lower() if found else None"),
     ),
     dict(
-        name="currency: an interval printed as a number nobody computed",
-        gate=["tools/check-currency.py", "--verbose"],
-        expect=r"STALE|is not in the file",
-        network=True,
-        plant=lambda t: replace_once(t, "manifesto.md",
-                                     "for two days and six hours", "for a day and a half"),
+        name="currency: an interval rounded instead of floored to the hour",
+        gate=["tools/check-currency.py", "--self-test"],
+        expect=r"MISSED|SELF-TEST FAIL",
+        plant=lambda t: replace_once(t, "tools/check-currency.py",
+                                     "hours = rem // 3600", "hours = round(rem / 3600)"),
     ),
 ]
 

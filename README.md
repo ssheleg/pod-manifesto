@@ -17,7 +17,7 @@
 ## The reference implementation
 
 The process this document argues for is packaged as installable skills and Claude Code
-plugins — [`sshlg-skills`](https://github.com/ssheleg/sshlg-skills):
+plugins — `sshlg-skills`:
 
 ```bash
 npx sshlg-skills install
