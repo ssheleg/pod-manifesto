@@ -466,10 +466,6 @@ I didn't arrive at this model by designing an ideal process on a blank page. I a
 
 One reference implementation is packaged in my sshlg-skills project. At `0fb706c`, I had not yet built four requirements this manifesto names: judgment gates, resolvable requirement-to-execution edges, per-node completion checks, and proof invalidation. They were filed as open backlog rows B-076 and B-077 and B-080 and B-081 rather than described as shipped. **All four have since been built** — a judgment gate the schema distinguishes from a measurement at `9d8695d`, a `serves` edge that must resolve at `fbd8a67`, expiring verification at `0bc5eb6`, and a node that states its own completion check at `8b7de18` — the last of them on 2026-08-19, two days after this paragraph first claimed all four were open. That gap is the subject of this document happening to it: those two permalinks still resolve and still read `open`, because a permalink is pinned to a commit, so the receipt confirmed a belief that had stopped being true for two days and six hours: from 11:49 on 2026-08-17, when the first of the four rows closed, to 18:01 on 2026-08-19, when this paragraph was corrected. **A citation that resolves is not the same as a citation that is current**, and only the first of those was ever checked here. The launcher installs the implementation as Claude Code plugins and as portable Agent Skills for other coding agents through one command. [E3](https://podmanifesto.org/#n3)
 
-```bash
-npx sshlg-skills install
-```
-
 The implementation is evidence that this process can run. It isn't the authority for the manifesto. You should still be able to use the four-line protocol, the three graphs, and the seam walk if every tool, runtime, and package name in that repository changes.
 
 ## The close
