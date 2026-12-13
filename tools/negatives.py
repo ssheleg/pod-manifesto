@@ -165,6 +165,30 @@ def plant_version_ahead_of_tag(tree):
     return first if first else (tree / "index.html", "", "")
 
 
+def plant_text_moved_without_version(tree):
+    """Tag the current release, then change one canonical sentence and nothing else.
+
+    The defect of 2026-12-07, put back: every statement of the version agrees, the
+    newest tag is that version, and the words a reader is told to cite at the tag are
+    no longer the words on the page. The copy is tagged first so the gate refuses
+    the moved text rather than the missing repository.
+    """
+    env = {**os.environ,
+           "GIT_AUTHOR_NAME": "negatives", "GIT_AUTHOR_EMAIL": "negatives@example.invalid",
+           "GIT_COMMITTER_NAME": "negatives", "GIT_COMMITTER_EMAIL": "negatives@example.invalid"}
+    git = lambda *a: subprocess.run(["git", *a], cwd=tree, env=env,
+                                    capture_output=True, text=True, check=True)
+    git("init", "-q")
+    git("add", "-A")
+    git("commit", "-q", "-m", "baseline")
+    changelog = (tree / "CHANGELOG.md").read_text(encoding="utf-8")
+    current_match = re.search(r"^## v([0-9]+\.[0-9]+)(?:\s*[\u2014:]\s*)", changelog, re.M)
+    git("tag", f"v{current_match.group(1) if current_match else '1.0'}")
+    return replace_once(tree, "manifesto.md",
+                        "Definition of Done states what must be true",
+                        "Definition of Done states what ought to be true")
+
+
 CASES = [
     # ---- check-parity ----------------------------------------------------
     dict(
@@ -180,7 +204,7 @@ CASES = [
         name="parity: the case count restated instead of computed",
         gate=["tools/check-parity.py", "--verbose"],
         expect=r"cases claimed / listed",
-        plant=lambda t: sub_once(t, "index.html", r'<b data-cases>9</b>', '<b data-cases>8</b>'),
+        plant=lambda t: sub_once(t, "index.html", r'<b data-cases>\d+</b>', '<b data-cases>1</b>'),
     ),
     # ---- check-html ------------------------------------------------------
     dict(
@@ -288,6 +312,22 @@ CASES = [
         expect=r"the stated version is the newest tag",
         plant=lambda t: plant_version_ahead_of_tag(t),
     ),
+    dict(
+        name="version: a canonical sentence moves and the version does not",
+        gate=["tools/check-version.py"],
+        expect=r"the canonical text is the text of",
+        plant=plant_text_moved_without_version,
+    ),
+    # ---- check-dashes ------------------------------------------------------
+    dict(
+        name="dashes: an em dash written into the page as an entity",
+        gate=["tools/check-dashes.py"],
+        expect=r"em dash",
+        plant=lambda t: replace_once(
+            t, "index.html",
+            "The bottleneck moved from production to assurance.",
+            "The bottleneck moved &#8212; from production to assurance."),
+    ),
     # ---- render ----------------------------------------------------------
     # The defect this gate was built for, put back. Without the print reset the
     # twelve sections stay at `opacity: 0`, printing never scrolls, and the
@@ -317,7 +357,7 @@ CASES = [
         gate=["tools/check-links.py"],
         expect=r"unresolved|beyond|not within|1 unresolved",
         network=True,
-        plant=lambda t: sub_once(t, "index.html", r"blob/v1\.1/manifesto\.md\"", "blob/v1.1/manifesto.md#L9021-L9022\""),
+        plant=lambda t: sub_once(t, "index.html", r"blob/v1\.2/manifesto\.md\"", "blob/v1.2/manifesto.md#L9021-L9022\""),
     ),
     dict(
         name="links: an npm package that was never published",

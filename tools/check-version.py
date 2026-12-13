@@ -14,8 +14,10 @@ disagree, either the promise was broken or the tag was forgotten, and the citabl
 address points at text that is not the text on the page.
 
 Usage:  python3 tools/check-version.py [--verbose]
-Exit:   0 = every stated version agrees, and equals the newest tag
-        1 = they disagree, or the tag is missing
+Exit:   0 = every stated version agrees, equals the newest tag, and manifesto.md
+            is the text of that tag
+        1 = they disagree, the tag is missing, or the canonical text moved
+            without a new version
         2 = the check could not look (no git history here)
 """
 
@@ -110,6 +112,24 @@ def main() -> int:
     check("the stated version is the newest tag", tag == f"v{version}",
           f"document says v{version}, newest tag is {tag}")
 
+    # The stated version agreeing with the tag says nothing about the words. On
+    # 2026-12-07 two merges edited manifesto.md, every statement of the version
+    # still said 1.1, the newest tag was still v1.1, and this gate was green for
+    # six days while the text a reader was told to cite at blob/v1.1 was no longer
+    # the text on the page. The canonical file must be the file of its tag.
+    try:
+        tagged = subprocess.run(["git", "show", f"{tag}:manifesto.md"], cwd=ROOT,
+                                capture_output=True, text=True, check=True).stdout
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        tagged = None
+    current = (ROOT / "manifesto.md").read_text(encoding="utf-8")
+    check(f"the canonical text is the text of {tag}", tagged == current,
+          f"manifesto.md differs from {tag}:manifesto.md"
+          if tagged is not None else f"{tag} carries no manifesto.md to compare")
+    if tagged is not None and tagged != current:
+        print("     a changed canonical sentence is a new version: a CHANGELOG entry, "
+              "every stated version, and the tag")
+
     # The citable address in CHANGELOG.md and llms.txt must name that same tag.
     for rel in ("CHANGELOG.md", "llms.txt", "README.md"):
         path = ROOT / rel
@@ -122,7 +142,7 @@ def main() -> int:
                   f"cites {', '.join(sorted(cited)) or 'nothing'}, document is v{version}")
 
     print(f"\nv{version}, stated in {len(found)} place(s) across "
-          f"{len({w.split(':')[0] for _, w in found})} file(s), and it is the newest tag")
+          f"{len({w.split(':')[0] for _, w in found})} file(s); newest tag {tag}")
     return 1 if failures else 0
 
 

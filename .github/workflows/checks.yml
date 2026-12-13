@@ -25,6 +25,10 @@ jobs:
       # a deploy shipped while browsers kept the previous stylesheet; asset URLs
       # carry a content hash now, and a stale stamp fails here rather than live
       - run: python3 tools/stamp-assets.py --check
+      # The author's voice carries no em dash, and until v1.2 the text carried 113
+      # across its reader-facing files because a style rule nobody runs is a wish.
+      - run: python3 tools/check-dashes.py --self-test
+      - run: python3 tools/check-dashes.py
 
   links:
     name: every published reference resolves
@@ -88,7 +92,14 @@ jobs:
       # A property nobody rendered is a property nobody checked. This job renders.
       # It also runs the contrast sweep, which used to be the one manual check —
       # it needs a browser, which is not the same as needing a person.
-      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
+      # The Forgejo runner image carries no browser, and until v1.2 this
+      # job exited 2 on every run ("no browser found"): honest, and red. It installs one.
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils wget
+      - name: install a browser
+        run: |
+          wget -q -O /tmp/chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+          sudo apt-get install -y --no-install-recommends /tmp/chrome.deb
+          google-chrome-stable --version
       - run: python3 tools/check-render.py --verbose
 
   negatives:
@@ -130,6 +141,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0        # the version gate compares against tags
+      # check-docs.sh parses the YAML files with Ruby, which the Forgejo runner image
+      # does not carry: this job failed with "ruby: command not found" until v1.2.
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ruby
       - run: bash scripts/check-docs.sh --self-test
       - run: bash scripts/check-docs.sh
       - run: python3 docs/ux/lint.py

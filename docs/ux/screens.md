@@ -33,7 +33,7 @@
   - **Answers:** what Proof of Done requires from completion claims in agentic software development
   - **Indexable:** yes
   - **Without JS:** complete canonical document, navigation, evidence, and alternate-format links render in semantic HTML
-  - **Entity:** schema.org/Article describing Proof of Done v1.1 and its author
+  - **Entity:** schema.org/Article describing Proof of Done v1.2 and its author
 - **Coverage:** root `index.html:1-879`, `assets/style.css:1`, `assets/main.js:1`
 - **Scenarios:** SCN-001, SCN-002
 - **Resources:** `manifesto.md`, `llms.txt`, `feed.xml`, `robots.txt`, `sitemap.xml`, `assets/`
