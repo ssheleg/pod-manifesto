@@ -12,7 +12,7 @@ The bottleneck moved from production to assurance. This is why I no longer treat
 
 ## The manifesto
 
-Everything below this line argues for what this section asserts. The argument is long because the failures it answers are specific; the assertion is short because a standard nobody can hold in mind is not one. What this document refuses is narrow and it is everywhere: a completion claim that cannot be checked. Not agents, not speed, not autonomy — those are only the reasons such a claim now arrives faster than anyone can audit it.
+Everything below this line argues for what this section asserts. The argument is long because the failures it answers are specific; the assertion is short because a standard nobody can hold in mind is not one. What this document refuses is narrow and it is everywhere: a completion claim that cannot be checked. Not agents, not speed, not autonomy. Those are only the reasons such a claim now arrives faster than anyone can audit it.
 
 ### The declaration
 
@@ -141,7 +141,7 @@ The execution graph says how the change will be produced. Its nodes are tasks, o
 
 The evidence graph says how the result will be known. Its nodes are assertions, test runs, reviews, measurements, deployment observations, reachable surfaces, outcome observations, and acceptance decisions. If you build this graph only after the code exists, you have already let the output decide what counts as success.
 
-Two things run on opposite clocks here, and collapsing them produces a rule nobody can follow. The **observable** is a criterion — what would count as success — and it belongs before the implementation, because a requirement with no observable cannot be attached to evidence later without inventing the test after seeing the code. The **corpus** is a sample — which inputs you actually have — and most of it arrives from production, because inputs invented up front test your imagination rather than your system. Neither displaces the other: a requirement that ships without an observable is unfinished, and a corpus with no real traffic in it is a guess. Read as one thing, they contradict — "decide the check first" against "don't author fixtures you haven't seen" — and a team that resolves that contradiction in either direction loses something it needed.
+Two things run on opposite clocks here, and collapsing them produces a rule nobody can follow. The **observable** is a criterion (what would count as success), and it belongs before the implementation, because a requirement with no observable cannot be attached to evidence later without inventing the test after seeing the code. The **corpus** is a sample (which inputs you actually have), and most of it arrives from production, because inputs invented up front test your imagination rather than your system. Neither displaces the other: a requirement that ships without an observable is unfinished, and a corpus with no real traffic in it is a guess. Read as one thing, they contradict: "decide the check first" against "don't author fixtures you haven't seen", and a team that resolves that contradiction in either direction loses something it needed.
 
 ```mermaid
 flowchart LR
@@ -229,7 +229,7 @@ An automatic gate decides a fact a machine can establish: a schema resolves, a s
 
 When an agent produces the change, the proof should identify the execution that produced it: model and runtime, policy and instruction versions, tools and permissions, context boundaries, retries, abstentions, and the trace that connects actions to results. A correct final artifact can follow an unsafe trajectory, while a clean-looking trajectory can still produce the wrong artifact. Proof of Done needs enough provenance to investigate both without preserving every private token forever.
 
-A second agent is not automatically an independent reviewer. If implementer and reviewer share the same model, context, sources, specification error, and judge, their agreement can be one correlated mistake reported twice. Independence comes from a different evidence path: a deterministic runner, a contract maintained at another boundary, an isolated context, a differently calibrated judge, an external system, or a production observation. In the reference implementation this is a mechanism rather than an intention: a node is closed by three readings that cannot see one another — one over the changed lines, one over everything that can reach them, one over the documentation and the features sharing the path — and a report whose prose cites another tier's verdict is refused, because three readings that inform each other are one opinion with three signatures. three blind readings
+A second agent is not automatically an independent reviewer. If implementer and reviewer share the same model, context, sources, specification error, and judge, their agreement can be one correlated mistake reported twice. Independence comes from a different evidence path: a deterministic runner, a contract maintained at another boundary, an isolated context, a differently calibrated judge, an external system, or a production observation. In the reference implementation this is a mechanism rather than an intention: a node is closed by three readings that cannot see one another (one over the changed lines, one over everything that can reach them, one over the documentation and the features sharing the path), and a report whose prose cites another tier's verdict is refused, because three readings that inform each other are one opinion with three signatures. [three blind readings](https://podmanifesto.org/#n10)
 
 Where the check itself is probabilistic, its proof includes the rubric, calibration evidence, trace ids, and abstentions. A judge that has never been observed disagreeing is the agentic version of a green check nobody watched turn red.
 
@@ -247,7 +247,7 @@ Stop when a change returns from shape A to shape B and back to A, the same file 
 
 > **Never resolve a higher-layer conflict inside a lower-layer loop.**
 
-[loop guard](https://podmanifesto.org/#n6) — the detection rules, and the bookkeeping that makes them mechanical rather than a matter of noticing.
+[loop guard](https://podmanifesto.org/#n6): the detection rules, and the bookkeeping that makes them mechanical rather than a matter of noticing.
 
 If the plan contradicts the specification, return to the specification or plan. If two modules claim the same entity, repair the decomposition. I have never seen patching code until it satisfies two incompatible meanings resolve the disagreement. It only hides where the conflict belongs, and charges the next run for finding it again.
 
@@ -373,13 +373,13 @@ At each seam, ask one narrow question. Did the requirement rest on a decision so
 
 Horizontal review compares artifacts that already exist and finds contradiction. The seam walk can find absence because each rung tells us what artifact should exist next (you can finally look for the missing side of a comparison).
 
-This distinction mattered in my own pipeline. Repeated horizontal audit passes continued to find defects, but an increasing share came from the previous pass's own edits. By pass 6, 10 of 13 findings were self-inflicted. The trend is measured over passes four to six; a seventh pass fell back to 4 of 19, and the record does not say what that pass did differently. I am naming that rather than ending the series at six, because the table this citation opens on carries the seventh row, and deleting a measured row to protect a claim is the opposite of what this document asks for. A vertical pass over one capability found missing layers the document-to-document comparisons could not represent. I didn't need another careful reading. I needed a different axis. [E2](https://podmanifesto.org/#n2)
+This distinction mattered in my own pipeline. Repeated horizontal audit passes continued to find defects, but an increasing share came from the previous pass's own edits. By pass 6, 10 of 13 findings were self-inflicted. The trend is measured over passes four to six; a seventh pass fell back to 4 of 19, and the record does not say what that pass did differently. I am naming that rather than ending the series at six, because the record behind this citation carries the seventh row, and deleting a measured row to protect a claim is the opposite of what this document asks for. A vertical pass over one capability found missing layers the document-to-document comparisons could not represent. I didn't need another careful reading. I needed a different axis. [E2](https://podmanifesto.org/#n2)
 
 ### Release acceptance happens at convergence
 
 A component is not accepted merely because its own repository is green. The backend, client, infrastructure, documentation, and configuration may each be correct against different versions of the contract. Release acceptance belongs at the point where their exact versions converge and the cross-component path is observed.
 
-This is the same rule as parallel branches in a smaller graph. Local proof travels with each component. The release proof verifies the composition. A submodule, package, or service is finished for the release only when the system that consumes it identifies the accepted version and proves the seam. The mechanical form is small and easy to forget: a parent records a submodule as a pointer to one commit, so the work can be committed, pushed and green while a clone of the parent still gets the commit before it — neither repository looks wrong alone. [convergence](https://podmanifesto.org/#n7)
+This is the same rule as parallel branches in a smaller graph. Local proof travels with each component. The release proof verifies the composition. A submodule, package, or service is finished for the release only when the system that consumes it identifies the accepted version and proves the seam. The mechanical form is small and easy to forget: a parent records a submodule as a pointer to one commit, so the work can be committed, pushed and green while a clone of the parent still gets the commit before it. Neither repository looks wrong alone. [convergence](https://podmanifesto.org/#n7)
 
 ### Completion includes residue
 
@@ -421,6 +421,20 @@ The strongest is mechanical: a test, lint rule, gate, hook, schema, or policy. T
 > **A failure class that repeats becomes a mechanism, not another paragraph.**
 
 The reverse matters as much. When a rule becomes a check, the prose rule should retire. When the surface it protects disappears, the rule should retire. Keep the history reachable and the active instruction floor short enough to read (a rule that costs tokens forever needs to keep earning them).
+
+### This document, held to itself
+
+I applied the rules above to this text, and it failed them in public more than once. I've recorded each failure here rather than quietly fixing it, and each one that could repeat now has a check that reads the subject itself:
+
+| What went wrong | How long it was live | What carries it now |
+|---|---|---|
+| A paragraph called four finished requirements open | two days and six hours | a currency check: a citation must still say what is claimed of it |
+| The page printed 27 of its 30 pages blank | four days | a render check that prints the document and reads it back |
+| The edge served a `robots.txt` that turned away nine AI crawlers | days, not measured | a check of the published site against this repository |
+| Links into the author's tooling stopped resolving when it went private | not measured | withdrawn; each case now says where its record is kept |
+| The canonical text changed without a new version | six days | a version check that compares the text with its tag |
+
+Why didn't the checks catch them? Four of the five passed every check that existed at the time, because each check was looking at something other than the subject (a link that resolves, a file that parses, a version string that matches its tag). The link check caught the remaining one: it went red, and the document stopped pointing at what a reader couldn't open. None of these checks proves the text is right. Each proves that one thing the text once got wrong can't quietly happen again.
 
 ## 8. From four lines to a full pipeline
 
@@ -464,9 +478,11 @@ Teams can adopt the model in layers:
 
 I didn't arrive at this model by designing an ideal process on a blank page. I arrived at it while building and repeatedly breaking a working agent delivery system (the failures above are records from that work). Rules that existed only in prose were skipped. Green checks turned out not to observe their subject. Reviews began finding defects introduced by the previous review. Context summaries preserved the story and lost the state. Each failure added a mechanism, or removed a rule that had been pretending to be one.
 
-One reference implementation is packaged in my sshlg-skills project. At `0fb706c`, I had not yet built four requirements this manifesto names: judgment gates, resolvable requirement-to-execution edges, per-node completion checks, and proof invalidation. They were filed as open backlog rows B-076 and B-077 and B-080 and B-081 rather than described as shipped. **All four have since been built** — a judgment gate the schema distinguishes from a measurement at `9d8695d`, a `serves` edge that must resolve at `fbd8a67`, expiring verification at `0bc5eb6`, and a node that states its own completion check at `8b7de18` — the last of them on 2026-08-19, two days after this paragraph first claimed all four were open. That gap is the subject of this document happening to it: those two permalinks still resolve and still read `open`, because a permalink is pinned to a commit, so the receipt confirmed a belief that had stopped being true for two days and six hours: from 11:49 on 2026-08-17, when the first of the four rows closed, to 18:01 on 2026-08-19, when this paragraph was corrected. **A citation that resolves is not the same as a citation that is current**, and only the first of those was ever checked here. The launcher installs the implementation as Claude Code plugins and as portable Agent Skills for other coding agents through one command. [E3](https://podmanifesto.org/#n3)
+The reference implementation is my own delivery tooling. At `0fb706c` it had not yet built four requirements this manifesto names: judgment gates, resolvable requirement-to-execution edges, per-node completion checks, and proof invalidation. They were filed as open backlog rows B-076, B-077, B-080 and B-081 rather than described as shipped. **All four have since been built**: a judgment gate the schema distinguishes from a measurement at `9d8695d`, a `serves` edge that must resolve at `fbd8a67`, expiring verification at `0bc5eb6`, and a node that states its own completion check at `8b7de18`, the last of them on 2026-08-19. This paragraph went on calling the rows open for two days and six hours after the first of them closed (from 11:49 on 2026-08-17 to 18:01 on 2026-08-19), and its permalinks resolved the whole time, still reading `open`, because a permalink is pinned to a commit. **A citation that resolves is not the same as a citation that is current**, and only the first of those was being checked.
 
-The implementation is evidence that this process can run. It isn't the authority for the manifesto. You should still be able to use the four-line protocol, the three graphs, and the seam walk if every tool, runtime, and package name in that repository changes.
+Then the receipts went private. By 2026-12-07 the tooling was no longer public, and that day every link this document had into it was withdrawn rather than left to fail, because a reference that does not resolve is a claim with its receipt removed. [E3](https://podmanifesto.org/#n3) The same edits changed the canonical text without a new version, which the changelog promises never happens. They stood for six days, and version 1.2 exists to say so. If you read this from outside, the cases in this document are now witness rather than proof (I can open their records, you can't): each names the record it rests on and where that record is kept, and each belongs under `NOT VERIFIED` until somebody can open it.
+
+The implementation is evidence that this process can run. It isn't the authority for the manifesto. You should still be able to use the four-line protocol, the three graphs, and the seam walk if every tool, runtime, and package name in that tooling changes, or if you never see any of it.
 
 ## The close
 

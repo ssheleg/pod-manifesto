@@ -1,4 +1,4 @@
-# Proof of Done — podmanifesto.org
+# Proof of Done: podmanifesto.org
 # This document is written for two readers. The second one is welcome here.
 
 User-agent: *

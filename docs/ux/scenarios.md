@@ -45,8 +45,8 @@ Personas P-01 through P-03 are defined in [`foundation.md`](foundation.md).
 - **Preconditions:** HTTP client or repository access
 - **Steps:**
   1. Machine reader requests `/llms.txt` -> system names the canonical, Markdown, feed, source, and licence routes
-  2. Citer reads the current version -> system reports `1.1` consistently in the published metadata and repository records
-  3. Citer follows the versioned source address -> system resolves the immutable `v1.1/manifesto.md` record
+  2. Citer reads the current version -> system reports `1.2` consistently in the published metadata and repository records
+  3. Citer follows the versioned source address -> system resolves the immutable `v1.2/manifesto.md` record
   4. Citation tool reads `CITATION.cff` -> system provides title, author, release date, version, URL, repository, and licence
 - **Expected result:** the reader can retrieve the text and cite a version whose address does not move
 - **Alt paths:** reader follows `/feed.xml` -> system lists canonical-text releases and their versioned addresses

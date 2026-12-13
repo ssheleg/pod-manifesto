@@ -60,7 +60,7 @@ policy. They remain proposed until direct reader evidence confirms them.
 - **Traces:** JTBD-01, JRN-01/#1-3
 - **Acceptance criteria:**
   - Given JavaScript is unavailable, when the reader opens the canonical or Markdown route, then the complete canonical text remains readable.
-  - Given the current version is 1.1, when a citation tool or reader follows the versioned source, then the v1.1 text resolves and cannot move with the live page.
+  - Given the current version is 1.2, when a citation tool or reader follows the versioned source, then the v1.2 text resolves and cannot move with the live page.
 - **Priority:** must
 - **Status:** delivered
 - **Product:** unobserved

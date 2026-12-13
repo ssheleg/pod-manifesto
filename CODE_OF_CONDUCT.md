@@ -3,7 +3,7 @@
 ## Our standard
 
 This repository exists to make completion claims more checkable. Discussion is
-welcome when it is specific, evidence-led, and directed at the claim or change—not
+welcome when it is specific, evidence-led, and directed at the claim or change, not
 the person making it.
 
 Expected conduct includes:
