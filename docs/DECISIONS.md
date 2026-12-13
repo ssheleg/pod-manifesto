@@ -27,7 +27,7 @@
 ## D-005: The canonical file is the file of its tag
 
 - **Status:** accepted (2026-12-13, v1.2)
-- **Decision:** `manifesto.md` must be byte-identical to `manifesto.md` at the newest `v*` tag. A canonical edit therefore cannot merge without a new version, a changelog entry and the tag. The tag is pushed on the pull request's final commit so the check can see it, and the pull request merges with a merge commit so that commit stays on `main`.
+- **Decision:** `manifesto.md` must be byte-identical to `manifesto.md` at the newest `v*` tag. A canonical edit therefore cannot merge without a new version, a changelog entry and the tag. The tag is pushed on the commit that carries the final canonical text, before the pull request's checks run, so the check can see it; later commits in the same pull request may not touch `manifesto.md` (the check refuses them), and the pull request merges with a merge commit so the tagged commit stays on `main`. The citable address `blob/v<version>` resolves only after the mirror carries the tag to GitHub, so `check-links.py` is red until then and the checks are run again after it.
 - **Why:** on 2026-12-07 two merges changed the canonical text under v1.1, and every check stayed green for six days because the version check compared only the stated version with the tag.
 - **Proof:** `python3 tools/check-version.py --verbose`; the planted case "version: a canonical sentence moves and the version does not" in `tools/negatives.py`.
 
